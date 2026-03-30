@@ -1,14 +1,24 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Host_Grotesk, Roboto } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import NavComponent from "../app/component/page";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const geistSans = Host_Grotesk({
+  variable: "--font-host-grotesk",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const geistMono = Roboto({
+  variable: "--font-roboto",
   subsets: ["latin"],
+});
+
+// local fonts
+
+const Tomato = localFont({
+  variable: "--font-tomato",
+  src: "../../public/font/Tomato.ttf",
+  weight: "400",
 });
 
 export const metadata = {
@@ -20,8 +30,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${Tomato.variable} antialiased no-scrollbar`}
       >
+        <NavComponent />
         {children}
       </body>
     </html>

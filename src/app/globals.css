@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-grotesk: var(--font-host-grotesk);
+  --font-roboto: var(--font-roboto);
+  --font-tomato: var(--font-tomato);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  --font-grotesk: var(--font-host-grotesk);
+  --font-roboto: var(--font-roboto);
+  --font-tomato: var(--font-tomato);
+  font-display: swap;
+  font-family: var(--font-grotesk), sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.sec1-bg {
+  background: linear-gradient(#fff0 0%, #fff 100%);
+  height: 300;
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  right: 0px;
 }
